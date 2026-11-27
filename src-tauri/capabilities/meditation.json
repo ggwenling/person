@@ -1,0 +1,15 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "meditation",
+  "description": "Meditation, Codex usage, and state subscriptions from the local app window.",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "allow-meditation-request",
+    "allow-meditation-reduced-motion",
+    "allow-codex-usage-today",
+    "core:event:allow-listen",
+    "core:event:allow-unlisten"
+  ]
+}
