@@ -8,6 +8,7 @@ import { MeditationPage } from './MeditationPage'
 import { meditation } from './meditation-api'
 import { useMeditation } from './useMeditation'
 import { WelcomePage } from './WelcomePage'
+import { Workbench } from './Workbench'
 
 const benefits = [
   { icon: Brain, title: '提升专注', text: '让思绪更清晰' },
@@ -98,7 +99,8 @@ export function App() {
           return meditation.cancel(snapshot.sessionId ?? undefined)
         })}/>
     </div>}
-    {!hero && !welcome && <section className="simple">
+    {status === 'HOME' && snapshot && <Workbench snapshot={snapshot} busy={busy} onQuit={() => void quit()}/>}
+    {!hero && !welcome && status !== 'HOME' && <section className="simple">
       {view === 'loading' && <p role="status">正在连接冥想入口…</p>}
       {(view === 'error' || view === 'storage-error') && <><h1 tabIndex={-1}>{view === 'storage-error' ? '无法读取冥想记录' : '连接暂时中断'}</h1>
         <p>{view === 'storage-error' ? '请检查本机存储空间和目录权限，然后重试。' : '请重试或退出。'}</p>
@@ -109,7 +111,6 @@ export function App() {
       {status === 'SAVE_PENDING' && <><h1 tabIndex={-1}>本次冥想记录尚未保存</h1>
         <p>计时已完成。保持应用打开，重试即可保存本次进度。</p>
         <div className="dialog-actions"><button className="primary" disabled={busy} onClick={() => void run(() => meditation.retrySave())}>重试保存</button>{exitButton}</div></>}
-      {status === 'HOME' && <><h1 tabIndex={-1}>工作台</h1><p>今日冥想已完成，欢迎回来。</p>{exitButton}</>}
     </section>}
     {error && <p className="action-error" role="alert">{error}</p>}
   </main>
